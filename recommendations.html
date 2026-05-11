@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOKAL — Recommendations</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo"><a href="index.html" style="color:inherit;text-decoration:none;">LOKAL</a></div>
+    <ul class="nav-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="segmentation.html">SEGMENTATION</a></li>
+      <li><a href="recommendations.html" class="active">RECOMMENDATIONS</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <span class="section-tag">AI MODEL 02</span>
+    <h1>SMART<br /><span class="accent">RECOMMENDATIONS</span></h1>
+    <p>Tell us about the customer's taste. Our recommendation engine will generate personalized product picks and explain the reasoning behind each one.</p>
+  </section>
+
+  <!-- FORM -->
+  <section class="model-section">
+    <div class="model-form-wrap">
+      <div class="model-form">
+        <h3 class="form-title">TASTE PROFILE INPUT</h3>
+
+        <div class="form-group">
+          <label>Gender Identity</label>
+          <div class="btn-group" id="genderGroup">
+            <button class="option-btn" data-value="men">Men</button>
+            <button class="option-btn" data-value="women">Women</button>
+            <button class="option-btn" data-value="unisex">Unisex / All</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Primary Style</label>
+          <div class="btn-group" id="primaryStyleGroup">
+            <button class="option-btn" data-value="streetwear">Streetwear</button>
+            <button class="option-btn" data-value="luxury">Luxury</button>
+            <button class="option-btn" data-value="minimalist">Minimalist</button>
+            <button class="option-btn" data-value="bohemian">Bohemian</button>
+            <button class="option-btn" data-value="sportswear">Sportswear</button>
+            <button class="option-btn" data-value="classic">Classic</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Color Palette Preference</label>
+          <div class="btn-group" id="colorGroup">
+            <button class="option-btn" data-value="neutrals">Neutrals (Black/White/Grey)</button>
+            <button class="option-btn" data-value="earth">Earth Tones</button>
+            <button class="option-btn" data-value="bold">Bold & Vibrant</button>
+            <button class="option-btn" data-value="pastels">Pastels</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Occasion</label>
+          <div class="btn-group" id="occasionGroup">
+            <button class="option-btn" data-value="everyday">Everyday Wear</button>
+            <button class="option-btn" data-value="work">Work / Office</button>
+            <button class="option-btn" data-value="evening">Evening / Social</button>
+            <button class="option-btn" data-value="sport">Sport / Active</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Budget per Item (USD)</label>
+          <div class="btn-group" id="itemBudgetGroup">
+            <button class="option-btn" data-value="under-50">Under $50</button>
+            <button class="option-btn" data-value="50-150">$50–150</button>
+            <button class="option-btn" data-value="150-400">$150–400</button>
+            <button class="option-btn" data-value="400+">$400+</button>
+          </div>
+        </div>
+
+        <button class="btn-primary full-width" id="recBtn" onclick="runRecommendations()">
+          GET RECOMMENDATIONS →
+        </button>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="model-result" id="recResult" style="display:none;">
+        <div class="result-badge">PERSONALIZED PICKS</div>
+        <h2 class="result-title">YOUR STYLE <span class="accent">MATCHES</span></h2>
+        <p class="result-desc" id="recMatchDesc">Based on your taste profile, here are your top picks.</p>
+
+        <div class="rec-cards" id="recCards"></div>
+
+        <div class="result-section" style="margin-top:2rem;">
+          <h4>WHY THESE PICKS?</h4>
+          <p id="recReasoning" style="color:#aaa;line-height:1.7;font-size:0.9rem;"></p>
+        </div>
+
+        <div class="result-section">
+          <h4>STYLE DNA</h4>
+          <div class="tags" id="recTags"></div>
+        </div>
+
+        <button class="btn-outline" onclick="resetRecommendations()">← TRY DIFFERENT PROFILE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW THE MODEL WORKS -->
+  <section class="how" style="padding-top:4rem;">
+    <span class="section-tag">MODEL DETAILS</span>
+    <h2>HOW THE <span class="accent">ENGINE</span> WORKS</h2>
+    <div class="steps" style="align-items:flex-start;">
+      <div class="step">
+        <div class="step-num accent">CF</div>
+        <h4>COLLABORATIVE FILTERING</h4>
+        <p>Finds customers with similar taste profiles and learns from their purchase history to surface hidden gems.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num accent">CB</div>
+        <h4>CONTENT-BASED MATCHING</h4>
+        <p>Analyzes item attributes — color, material, silhouette, brand DNA — against the customer's style vector.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num accent">RE</div>
+        <h4>RANKING ENGINE</h4>
+        <p>Blends both signals and re-ranks by budget fit, stock availability, and seasonal relevance.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">LOKAL</div>
+    <p>AI-Powered Fashion Intelligence Platform</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="segmentation.html">Segmentation</a>
+      <a href="recommendations.html">Recommendations</a>
+    </div>
+    <div class="footer-copy">© 2025 LOKAL. All rights reserved.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
